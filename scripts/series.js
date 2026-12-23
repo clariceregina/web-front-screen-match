@@ -1,14 +1,14 @@
 import getDados from "./getDados.js";
 
 const params = new URLSearchParams(window.location.search);
-const serieId = params.get('id');
+const seriesId = params.get('id');
 const listaTemporadas = document.getElementById('temporadas-select');
 const fichaSerie = document.getElementById('temporadas-episodios');
 const fichaDescricao = document.getElementById('ficha-descricao');
 
 // Função para carregar temporadas
 function carregarTemporadas() {
-    getDados(`/series/${serieId}/temporadas/todas`)
+    getDados(`/series/${seriesId}/temporadas/todas`)
         .then(data => {
             const temporadasUnicas = [...new Set(data.map(temporada => temporada.temporada))];
             listaTemporadas.innerHTML = ''; // Limpa as opções existentes
@@ -37,7 +37,7 @@ function carregarTemporadas() {
 
 // Função para carregar episódios de uma temporada
 function carregarEpisodios() {
-    getDados(`/series/${serieId}/temporadas/${listaTemporadas.value}`)
+    getDados(`/series/${seriesId}/temporadas/${listaTemporadas.value}`)
         .then(data => {
             const temporadasUnicas = [...new Set(data.map(temporada => temporada.temporada))];
             fichaSerie.innerHTML = ''; 
@@ -69,7 +69,7 @@ function carregarEpisodios() {
 
 // Função para carregar informações da série
 function carregarInfoSerie() {
-    getDados(`/series/${serieId}`)
+    getDados(`/series/${seriesId}`)
         .then(data => {
             fichaDescricao.innerHTML = `
                 <img src="${data.poster}" alt="${data.titulo}" />

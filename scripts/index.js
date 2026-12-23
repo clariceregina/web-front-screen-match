@@ -1,9 +1,9 @@
-import getDados from "./getDados.js";
+import getData from "./getDados.js";
 
 // Mapeia os elementos DOM que você deseja atualizar
-const elementos = {
+const elements = {
     top5: document.querySelector('[data-name="top5"]'),
-    lancamentos: document.querySelector('[data-name="lancamentos"]'),
+    releases: document.querySelector('[data-name="releases"]'),
     series: document.querySelector('[data-name="series"]')
 };
 
@@ -38,34 +38,34 @@ function lidarComErro(mensagemErro) {
     console.error(mensagemErro);
 }
 
-const categoriaSelect = document.querySelector('[data-categorias]');
-const sectionsParaOcultar = document.querySelectorAll('.section'); // Adicione a classe CSS 'hide-when-filtered' às seções e títulos que deseja ocultar.
+const selectCategory = document.querySelector('[data-categories]');
+const sectionsToHide = document.querySelectorAll('.section'); // Adicione a classe CSS 'hide-when-filtered' às seções e títulos que deseja ocultar.
 
-categoriaSelect.addEventListener('change', function () {
-    const categoria = document.querySelector('[data-name="categoria"]');
-    const categoriaSelecionada = categoriaSelect.value;
+selectCategory.addEventListener('change', function () {
+    const category = document.querySelector('[data-name="category"]');
+    const selectedCategory = selectCategory.value;
 
-    if (categoriaSelecionada === 'todos') {
+    if (selectedCategory === 'all') {
 
-        for (const section of sectionsParaOcultar) {
+        for (const section of sectionsToHide) {
             section.classList.remove('hidden')
         }
-        categoria.classList.add('hidden');
+        category.classList.add('hidden');
 
     } else {
 
-        for (const section of sectionsParaOcultar) {
+        for (const section of sectionsToHide) {
             section.classList.add('hidden')
         }
 
-        categoria.classList.remove('hidden')
+        category.classList.remove('hidden')
         // Faça uma solicitação para o endpoint com a categoria selecionada
-        getDados(`/series/categoria/${categoriaSelecionada}`)
+        getData(`/series/category/${selectedCategory}`)
             .then(data => {
-                criarListaFilmes(categoria, data);
+                criarListaFilmes(category, data);
             })
             .catch(error => {
-                lidarComErro("Ocorreu um erro ao carregar os dados da categoria.");
+                lidarComErro("An error occurred while fetching data for the selected category.");
             });
     }
 });
@@ -73,17 +73,17 @@ categoriaSelect.addEventListener('change', function () {
 // Array de URLs para as solicitações
 geraSeries();
 function geraSeries() {
-    const urls = ['/series/top5', '/series/lancamentos', '/series'];
+    const urls = ['/series/top5', '/series/releases', '/series'];
 
     // Faz todas as solicitações em paralelo
-    Promise.all(urls.map(url => getDados(url)))
+    Promise.all(urls.map(url => getData(url)))
         .then(data => {
-            criarListaFilmes(elementos.top5, data[0]);
-            criarListaFilmes(elementos.lancamentos, data[1]);
-            criarListaFilmes(elementos.series, data[2].slice(0, 5));
+            criarListaFilmes(elements.top5, data[0]);
+            criarListaFilmes(elements.releases, data[1]);
+            criarListaFilmes(elements.series, data[2].slice(0, 5));
         })
         .catch(error => {
-            lidarComErro("Ocorreu um erro ao carregar os dados.");
+            lidarComErro("An error occurred while fetching data from the API.");
         });
 
 }

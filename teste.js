@@ -42,7 +42,7 @@ function limparElementos() {
     }
 }
 
-const categoriaSelect = document.querySelector('[data-categorias]');
+const categoriaSelect = document.querySelector('[data-categories]');
 const sectionsParaOcultar = document.querySelectorAll('.section'); // Adicione a classe CSS 'hide-when-filtered' às seções e títulos que deseja ocultar.
 
 categoriaSelect.addEventListener('change', async function handleMudancaCategoria() {
