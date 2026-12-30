@@ -7,7 +7,7 @@ const fichaSerie = document.getElementById('temporadas-episodios');
 const fichaDescricao = document.getElementById('ficha-descricao');
 
 // Função para carregar temporadas
-function carregarTemporadas() {
+function loadSeasons() {
     getDados(`/series/${seriesId}/temporadas/todas`)
         .then(data => {
             const temporadasUnicas = [...new Set(data.map(temporada => temporada.temporada))];
@@ -15,7 +15,7 @@ function carregarTemporadas() {
 
             const optionDefault = document.createElement('option');
             optionDefault.value = '';
-            optionDefault.textContent = 'Selecione a temporada'
+            optionDefault.textContent = 'Select a season'
             listaTemporadas.appendChild(optionDefault); 
            
             temporadasUnicas.forEach(temporada => {
@@ -27,11 +27,11 @@ function carregarTemporadas() {
 
             const optionTodos = document.createElement('option');
             optionTodos.value = 'todas';
-            optionTodos.textContent = 'Todas as temporadas'
+            optionTodos.textContent = 'All Seasons'
             listaTemporadas.appendChild(optionTodos); 
         })
         .catch(error => {
-            console.error('Erro ao obter temporadas:', error);
+            console.error('Error fetching seasons:', error);
         });
 }
 
@@ -49,42 +49,42 @@ function carregarEpisodios() {
 
                 const listaHTML = episodiosTemporadaAtual.map(serie => `
                     <li>
-                        ${serie.numeroEpisodio} - ${serie.titulo}
+                        ${serie.numeroEpisodio} - ${serie.title}
                     </li>
                 `).join('');
                 ul.innerHTML = listaHTML;
                 
                 const paragrafo = document.createElement('p');
                 const linha = document.createElement('br');
-                paragrafo.textContent = `Temporada ${temporada}`;
+                paragrafo.textContent = `Season ${temporada}`;
                 fichaSerie.appendChild(paragrafo);
                 fichaSerie.appendChild(linha);
                 fichaSerie.appendChild(ul);
             });
         })
         .catch(error => {
-            console.error('Erro ao obter episódios:', error);
+            console.error('Error fetching episodes:', error);
         });
 }
 
 // Função para carregar informações da série
-function carregarInfoSerie() {
+function loadSeriesInfo() {
     getDados(`/series/${seriesId}`)
         .then(data => {
             fichaDescricao.innerHTML = `
-                <img src="${data.poster}" alt="${data.titulo}" />
+                <img src="${data.poster}" alt="${data.title}" />
                 <div>
-                    <h2>${data.titulo}</h2>
-                    <div class="descricao-texto">
-                        <p><b>Média de avaliações:</b> ${data.avaliacao}</p>
-                        <p>${data.sinopse}</p>
-                        <p><b>Estrelando:</b> ${data.atores}</p>
+                    <h2>${data.title}</h2>
+                    <div>
+                        <p><b>Rating:</b> ${data.rating}</p>
+                        <p>${data.plot}</p>
+                        <p><b>Cast:</b> ${data.actors}</p>
                     </div>
                 </div>
             `;
         })
         .catch(error => {
-            console.error('Erro ao obter informações da série:', error);
+            console.error('Error fetching series information:', error);
         });
 }
 
@@ -92,5 +92,5 @@ function carregarInfoSerie() {
 listaTemporadas.addEventListener('change', carregarEpisodios);
 
 // Carrega as informações da série e as temporadas quando a página carrega
-carregarInfoSerie();
-carregarTemporadas();
+loadSeriesInfo();
+loadSeasons();
